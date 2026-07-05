@@ -1,0 +1,13 @@
+seqdiag LibraryLoan {
+    // Define actors
+    Usuario [label = "Usuário"];
+    Bibliotecario [label = "Bibliotecário"];
+    Sistema [label = "Sistema de Biblioteca"];
+
+    // Simple flow: successful loan
+    Usuario -> Bibliotecario [label = "Solicitar empréstimo de livro"];
+    Bibliotecario -> Sistema [label = "Verificar disponibilidade do livro"];
+    Sistema -> Bibliotecario [label = "Retornar status (disponível)"];
+    Bibliotecario -> Sistema [label = "Registrar empréstimo"];
+    Sistema -> Usuario [label = "Confirmar empréstimo e informar data de devolução"];
+}

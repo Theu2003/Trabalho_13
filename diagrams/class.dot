@@ -1,0 +1,33 @@
+digraph ClassDiagram {
+    rankdir=TB; // Top to bottom layout
+    node [shape=record, fontname="Arial", fontsize=14]; // Increased for readability
+    edge [fontname="Arial", fontsize=12]; // Increased for readability
+
+    // Classes
+    Usuario [label="{Usuario| - id: int\\l - nome: string\\l - email: string\\l - tipo: string\\l| + cadastrar(): void\\l + atualizar(): void\\l + cancelar(): void\\l + autenticar(email:string, senha:string): boolean\\l}"];
+    Livro [label="{Livro| - id: int\\l - titulo: string\\l - autor: string\\l - isbn: string\\l - ano: int\\l - disponivel: boolean\\l| + cadastrar(): void\\l + atualizar(): void\\l + remover(): void\\l + buscarPorTitulo(titulo:string): Livro\\l}"];
+    Emprestimo [label="{Emprestimo| - id: int\\l - usuario: Usuario\\l - livro: Livro\\l - dataEmprestimo: Date\\l - dataDevolucaoPrevista: Date\\l - dataDevolucaoReal: Date\\l| + registrar(): void\\l + devolver(): void\\l + renovar(): void\\l + calcularMulta(): double\\l}"];
+    Bibliotecario [label="{Bibliotecario| - id: int\\l - nome: string\\l - email: string\\l - senha: string\\l| + cadastrarUsuario(usuario:Usuario): void\\l + cadastrarLivro(livro:Livro): void\\l + registrarEmprestimo(emprestimo:Emprestimo): void\\l + registrarDevolucao(emprestimo:Emprestimo): void\\l + gerarRelatorio(tipo:string): void\\l}"];
+    Relatorio [label="{Relatorio| - tipo: string\\l - dataGeracao: Date\\l - dados: string\\l| + gerar(): void\\l + exportar(formato:string): void\\l}"];
+    Multa [label="{Multa| - id: int\\l - emprestimo: Emprestimo\\l - valor: double\\l - dataPagamento: Date\\l| + calcular(): double\\l + pagar(): void\\l}"];
+
+    // Relationships
+    // Association: Usuario 1 -- * Emprestimo (faz)
+    Usuario -> Emprestimo [label="faz", headlabel="*", taillabel="1", fontsize=10];
+    // Livro 1 -- * Emprestimo (consta em)
+    Livro -> Emprestimo [label="consta em", headlabel="*", taillabel="1", fontsize=10];
+    // Bibliotecario 1 -- * Usuario (gerencia)
+    Bibliotecario -> Usuario [label="gerencia", headlabel="*", taillabel="1", fontsize=10];
+    // Bibliotecario 1 -- * Livro (gerencia)
+    Bibliotecario -> Livro [label="gerencia", headlabel="*", taillabel="1", fontsize=10];
+    // Bibliotecario 1 -- * Emprestimo (registra)
+    Bibliotecario -> Emprestimo [label="registra", headlabel="*", taillabel="1", fontsize=10];
+    // Emprestimo 1 -- * Relatorio (gera)
+    Emprestimo -> Relatorio [label="gera", headlabel="*", taillabel="1", fontsize=10];
+    // Bibliotecario 1 -- * Relatorio (gera)
+    Bibliotecario -> Relatorio [label="gera", headlabel="*", taillabel="1", fontsize=10];
+    // Emprestimo 1 -- 1 Multa (gera)
+    Emprestimo -> Multa [label="gera", headlabel="1", taillabel="1", fontsize=10];
+    // Multa 1 -- * Emprestimo (associada a)
+    Multa -> Emprestimo [label="associada a", headlabel="*", taillabel="1", fontsize=10];
+}
